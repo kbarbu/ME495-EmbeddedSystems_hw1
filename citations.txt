@@ -1,0 +1,9 @@
+[1] 
+Robotics Back-End. (2020, June 15). RCLPY params tutorial – get and set ROS2 params with python. 
+The Robotics Back-End. https://roboticsbackend.com/rclpy-params-tutorial-get-set-ros2-params-with-python/
+The Robotics Back-End video: https://youtu.be/Gg25GfA456o?si=x9CTECdQo5KgQMB0
+
+I used information from the website and video to help write my first node in waypoint.py
+I followed his general setup of the node and class. I also included 'rclpy.spin(node)' for the continous portion of the timer
+
+I also modified 'self.my_str = self.get_parameter('my_str').value' (found on his website) to get the frequency parameter value
