@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+
+from std_srvs.srv import Empty
+from enum import auto, Enum
 
 """
 (Based on Hw1 description)
@@ -9,6 +13,10 @@ Logs a DEBUG message from that timer that says "Issuing Command!" for each itera
 The timer runs until the node is terminated
 """
 
+class State(Enum):
+    STOPPED = auto()
+    MOVING = auto()
+
 class waypoint(Node):
     def __init__(self):
         super().__init__('waypoint')
@@ -16,22 +24,30 @@ class waypoint(Node):
         frequency = self.get_parameter('frequency').value
         self.seconds = 1.0 / float(frequency)
 
-    def debugger(self):
-        self.get_logger().debug('Issuing Command!')
+        self.create_timer(self.seconds, callback = self.debugger_callback)
+        self.state = State.STOPPED
+        self.toggle = self.create_service(Empty, 'toggle', callback = self.service_callback)
 
-# BEGIN_CITATION [1]
-def main(args = None):
-    rclpy.init(args = args)
-# End_CITATION [1]
+    def debugger_callback(self):
+        if self.state == State.MOVING:
+            self.get_logger().debug('Issuing Command!')
 
-    node = waypoint()
-    node.create_timer(node.seconds, callback = node.debugger)
+    def service_callback(self, request, response):
+        if self.state == State.MOVING:
+            self.state = State.STOPPED
+            self.get_logger().info('Stopping.')
+        else:
+            self.state = State.MOVING
+        return response
 
-    # BEGIN_CITATION [1]
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
-    # End_CITATION [1]
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            node = waypoint()
+
+            rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
 
 if __name__ == '__main__':
     main()

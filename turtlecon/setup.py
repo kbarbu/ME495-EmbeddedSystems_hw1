@@ -25,7 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            "waypoint = turtlecon.waypoint:main"
+            "waypoint = turtlecon.waypoint:main",
+            "corrupt = turtlecon.corrupt:main"
         ],
     },
 )
