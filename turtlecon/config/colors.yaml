@@ -1,0 +1,6 @@
+turtlesim:
+  ros__parameters:
+    background_r: 13
+    background_g: 9
+    background_b: 8
+    

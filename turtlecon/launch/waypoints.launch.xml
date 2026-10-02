@@ -1,0 +1,13 @@
+<launch>
+    <node pkg="turtlesim" exec="turtlesim_node" name="turtlesim" ros_args="--log-level error">
+        <param from="$(find-pkg-share turtlecon)/config/colors.yaml" />
+    </node>
+    <node pkg="turtlecon" exec="waypoint" name="waypoints">
+        <param name="frequency" value="100.0" />
+        <param name="tolerance" value="0.04" />
+    </node>
+    <node pkg="turtlecon" exec="corrupt" name="corrupt">
+        <param name="noise_coefficient" value="0.04" />
+        <remap from="cmd_vel" to="turtle1/cmd_vel" />
+    </node>
+</launch>

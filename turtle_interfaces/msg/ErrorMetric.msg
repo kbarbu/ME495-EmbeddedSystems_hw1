@@ -5,4 +5,4 @@
 int32 complete_loops
 float64 actual_distance
 float64 error
-time time
+builtin_interfaces/Duration time

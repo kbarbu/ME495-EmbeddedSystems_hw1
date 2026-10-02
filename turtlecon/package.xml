@@ -14,6 +14,8 @@
   <test_depend>ament_xmllint</test_depend>
   <test_depend>python3-pytest</test_depend>
 
+  <depend>turtle_interfaces</depend>
+
   <export>
     <build_type>ament_python</build_type>
   </export>
