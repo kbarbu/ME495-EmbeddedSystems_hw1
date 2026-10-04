@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import rclpy
+import sys
 from rclpy.node import Node
 from rclpy.executors import ExternalShutdownException
 
@@ -51,4 +52,4 @@ def main(args=None):
         pass
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv)
