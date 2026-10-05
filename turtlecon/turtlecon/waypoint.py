@@ -64,6 +64,8 @@ class waypoint(Node):
         self.publisher = self.create_publisher(Twist, 'pure_cmd_vel', 10)
         self.error_publisher = self.create_publisher(ErrorMetric, '/loop_metrics', 10)
 
+        self.start = False
+
     def debugger_callback(self):
         if self.state == State.MOVING:
             self.get_logger().debug('Issuing Command!')
@@ -118,10 +120,11 @@ class waypoint(Node):
             else:
                 self.state = State.MOVING
                 self.moving = self.get_clock().now().nanoseconds
+                self.start = True
         return response
 
     def pos_callback(self, msg):
-        if self.last_pose is not None:
+        if self.state == State.MOVING:
             self.actual_distance += math.hypot(msg.x - self.last_pose.x, msg.y - self.last_pose.y)
 
         self.last_pose = msg
