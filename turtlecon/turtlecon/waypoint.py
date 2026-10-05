@@ -12,6 +12,10 @@ from enum import auto, Enum
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 from turtlesim_msgs.srv import TeleportAbsolute, SetPen
 from turtle_interfaces.srv import LoadWaypoints
+from turtle_interfaces.msg import ErrorMetric
+
+from turtlesim_msgs.msg import Pose
+from geometry_msgs.msg import Twist
 
 """
 (Based on Hw1 description)
@@ -39,6 +43,8 @@ class waypoint(Node):
         self.state = State.STOPPED
 
         self.toggle = self.create_service(Empty, 'toggle', callback = self.toggle_callback)
+        self.waypoints = []
+        self.current = 0
         self.load = self.create_service(LoadWaypoints, 'load', callback = self.load_callback)
 
         self.cbgroup = MutuallyExclusiveCallbackGroup()
@@ -46,39 +52,119 @@ class waypoint(Node):
         self.teleport_client = self.create_client(TeleportAbsolute, 'turtle1/teleport_absolute', callback_group = self.cbgroup)
         self.pen_client = self.create_client(SetPen, 'turtle1/set_pen', callback_group = self.cbgroup)
 
+        self.pose_x, self.pose_y, self.pose_theta = 0.0, 0.0, 0.0
+        self.last_pose = None
+        self.actual_distance = 0.0
+        self.position = self.create_subscription(Pose, 'turtle1/pose', self.pos_callback, 10)
+
+        self.loops = 0
+        self.total_distance = 0.0
+        self.moving = 0
+        self.moved = 0.0
+        self.publisher = self.create_publisher(Twist, 'pure_cmd_vel', 10)
+        self.error_publisher = self.create_publisher(ErrorMetric, '/loop_metrics', 10)
+
     def debugger_callback(self):
         if self.state == State.MOVING:
             self.get_logger().debug('Issuing Command!')
+            self.pen_client.call_async(SetPen.Request(r = 255, g = 255, b = 255, width = 2, off = 0))
+            self.mover()
+        else:
+            self.pen_client.call_async(SetPen.Request(off = 1))
+            return
+
+    def mover(self):
+        target = self.waypoints[self.current]
+        distance = math.hypot(target.x - self.pose_x, target.y - self.pose_y)
+
+        if distance < self.tolerance:
+            if (self.current + 1) >= len(self.waypoints):
+                self.current = 0
+                self.loops += 1
+
+            elif self.current == 0 and self.loops > 0:
+                msg = ErrorMetric()
+                msg.complete_loops = self.loops
+                msg.actual_distance = self.actual_distance
+                msg.error = self.actual_distance - self.loops * self.total_distance
+                msg.time = self.moved + float(self.get_clock().now().nanoseconds - self.moving) / 10 ** 9
+
+                self.get_logger().info(f'Loop {msg.complete_loops}: time={msg.time:.2f}s')
+                self.get_logger().info(f'error = {msg.error:.3f}m, actual distance = {msg.actual_distance:.2f}m, total distance = {self.loops * self.total_distance:.2f}m,'  )
+
+                self.error_publisher.publish(msg)
+                self.current = (self.current + 1)
+            else:
+                self.current = (self.current + 1)
+            target = self.waypoints[self.current]
+            distance = math.hypot(target.x - self.pose_x, target.y - self.pose_y)
+
+        theta = math.atan2(target.y - self.pose_y, target.x - self.pose_x)
+
+        turtle_twist = Twist()
+        turtle_twist.linear.x = min(distance, 1.0)
+        turtle_twist.angular.z = 5.0 * (theta - self.pose_theta)
+        self.publisher.publish(turtle_twist)
 
     def toggle_callback(self, request, response):
         if self.state == State.MOVING:
             self.state = State.STOPPED
             self.get_logger().info('Stopping.')
+            self.moved += float(self.get_clock().now().nanoseconds - self.moving) / 10 ** 9
         else:
-            self.state = State.MOVING
+            if len(self.waypoints) == 0:
+                self.state = State.STOPPED
+                self.get_logger().error('No waypoints loaded. Load them with the "load" service')
+            else:
+                self.state = State.MOVING
+                self.moving = self.get_clock().now().nanoseconds
         return response
+
+    def pos_callback(self, msg):
+        if self.last_pose is not None:
+            self.actual_distance += math.hypot(msg.x - self.last_pose.x, msg.y - self.last_pose.y)
+
+        self.last_pose = msg
+        self.pose_x = msg.x
+        self.pose_y = msg.y
+        self.pose_theta = msg.theta
 
     async def load_callback(self, request, response):
         self.state = State.STOPPED
         await self.reset_client.call_async(Empty.Request())
 
-        waypoints = request.waypoints
+        self.waypoints = request.waypoints
+        self.last_pose = None
+        self.current = 0
+        self.loops = 0
+        self.actual_distance = 0.0
+        self.total_distance = 0.0
+        self.moving = 0
+        self.moved = 0.0
 
         total_distance = 0.0
-        for i in range(len(waypoints)):
-            p1 = waypoints[i]
-            if i + 1 >= len(waypoints):
-                p2 = waypoints[0]
+        for i in range(len(self.waypoints)):
+            p1 = self.waypoints[i]
+            if (i + 1) >= len(self.waypoints):
+                p2 = self.waypoints[0]
             else:
-                p2 = waypoints[(i + 1)]
+                p2 = self.waypoints[(i + 1)]
             total_distance += math.hypot(p2.x - p1.x, p2.y - p1.y)
 
-        for i in range(len(waypoints)):
-            if i + 1 >= len(waypoints):
-                await self.draw_triangle(waypoints[i], waypoints[(0)])
+        for i in range(len(self.waypoints)):
+            if (i + 1) >= len(self.waypoints):
+                await self.draw_triangle(self.waypoints[i], self.waypoints[(0)])
             else:
-                await self.draw_triangle(waypoints[i], waypoints[(i + 1)])
+                await self.draw_triangle(self.waypoints[i], self.waypoints[(i + 1)])
 
+        if len(self.waypoints) > 1:
+            pointer = math.atan2(self.waypoints[1].y - self.waypoints[0].y, self.waypoints[1].x - self.waypoints[0].x)
+        else:
+            pointer = 0.0
+        await self.pen_client.call_async(SetPen.Request(off = 1))
+        await self.teleport_client.call_async(TeleportAbsolute.Request(x = self.waypoints[0].x, y = self.waypoints[0].y, theta = pointer))
+
+        self.total_distance = total_distance
         response.distance = total_distance
         return response
 
