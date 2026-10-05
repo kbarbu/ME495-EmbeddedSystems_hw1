@@ -49,13 +49,13 @@ class waypoint(Node):
 
         self.cbgroup = MutuallyExclusiveCallbackGroup()
         self.reset_client = self.create_client(Empty, 'reset', callback_group = self.cbgroup)
-        self.teleport_client = self.create_client(TeleportAbsolute, 'turtle1/teleport_absolute', callback_group = self.cbgroup)
-        self.pen_client = self.create_client(SetPen, 'turtle1/set_pen', callback_group = self.cbgroup)
+        self.teleport_client = self.create_client(TeleportAbsolute, 'teleport_absolute', callback_group = self.cbgroup)
+        self.pen_client = self.create_client(SetPen, 'set_pen', callback_group = self.cbgroup)
 
         self.pose_x, self.pose_y, self.pose_theta = 0.0, 0.0, 0.0
         self.last_pose = None
         self.actual_distance = 0.0
-        self.position = self.create_subscription(Pose, 'turtle1/pose', self.pos_callback, 10)
+        self.position = self.create_subscription(Pose, 'pose', self.pos_callback, 10)
 
         self.loops = 0
         self.total_distance = 0.0
