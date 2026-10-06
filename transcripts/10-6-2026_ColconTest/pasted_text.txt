@@ -1,0 +1,91 @@
+colcon test --packages-select turtle_interfaces --event-handlers console_direct+
+colcon test-result --verbose
+Starting >>> turtle_interfaces
+SetCTestConfiguration:BuildDirectory:/home/kbarbu/ws/hw1/build/turtle_interfaces
+UpdateCTestConfiguration  from :/home/kbarbu/ws/hw1/build/turtle_interfaces/CTestConfiguration.ini
+Parse Config file:/home/kbarbu/ws/hw1/build/turtle_interfaces/CTestConfiguration.ini
+SetCMakeVariable:CTEST_SITE:sy76
+SetCMakeVariable:CTEST_SOURCE_DIRECTORY:/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces
+SetCMakeVariable:CTEST_BINARY_DIRECTORY:/home/kbarbu/ws/hw1/build/turtle_interfaces
+SetCMakeVariable:CTEST_CONFIGURE_COMMAND:"/usr/bin/cmake" "/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces"
+SetCMakeVariable:CTEST_TEST_TIMEOUT:10000000
+UpdateCTestConfiguration  from :/home/kbarbu/ws/hw1/build/turtle_interfaces/CTestConfiguration.ini
+Parse Config file:/home/kbarbu/ws/hw1/build/turtle_interfaces/CTestConfiguration.ini
+SetCMakeVariable:CTEST_SITE:sy76
+SetCMakeVariable:CTEST_SOURCE_DIRECTORY:/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces
+SetCMakeVariable:CTEST_BINARY_DIRECTORY:/home/kbarbu/ws/hw1/build/turtle_interfaces
+SetCMakeVariable:CTEST_CONFIGURE_COMMAND:"/usr/bin/cmake" "/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces"
+SetCTestConfiguration:BuildDirectory:/home/kbarbu/ws/hw1/build/turtle_interfaces
+SetCTestConfiguration:SourceDirectory:/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces
+Test project /home/kbarbu/ws/hw1/build/turtle_interfaces
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: lint_cmake
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/lint_cmake.xunit.xml" "--package-name" "turtle_interfaces" "--output-file" "/home/kbarbu/ws/hw1/build/turtle_interfaces/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/lyrical/bin/ament_lint_cmake" "--xunit-file" "/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/lint_cmake.xunit.xml"
+1: Working Directory: /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces':
+1:  - /opt/ros/lyrical/bin/ament_lint_cmake --xunit-file /home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/lint_cmake.xunit.xml
+1: 
+1: No problems found
+1: -- run_test.py: return code 0                
+1: -- run_test.py: verify result file '/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/lint_cmake.xunit.xml'
+1/2 Test #1: lint_cmake .......................   Passed    0.19 sec
+test 2
+    Start 2: xmllint
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/lyrical/share/ament_cmake_test/cmake/run_test.py" "/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml" "--package-name" "turtle_interfaces" "--output-file" "/home/kbarbu/ws/hw1/build/turtle_interfaces/ament_xmllint/xmllint.txt" "--command" "/opt/ros/lyrical/bin/ament_xmllint" "--xunit-file" "/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml"
+2: Working Directory: /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces':
+2:  - /opt/ros/lyrical/bin/ament_xmllint --xunit-file /home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml
+2: File 'package.xml' is invalid:               
+2: /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces/package.xml:19: Schemas validity error : Element 'test_depend': This element is not expected. Expected is one of ( member_of_group, export ).
+2: /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces/package.xml fails to validate
+2: 
+2: 1 files are invalid
+2: -- run_test.py: return code 1
+2: -- run_test.py: verify result file '/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml'
+2/2 Test #2: xmllint ..........................***Failed    0.23 sec
+
+50% tests passed, 1 tests failed out of 2
+
+Label Time Summary:
+lint_cmake    =   0.19 sec*proc (1 test)
+linter        =   0.42 sec*proc (2 tests)
+xmllint       =   0.23 sec*proc (1 test)
+
+Total Test time (real) =   0.42 sec
+
+The following tests FAILED:
+	  2 - xmllint (Failed)                                  linter xmllint
+Finished <<< turtle_interfaces [0.47s]	[ with test failures ]
+
+Summary: 1 package finished [0.63s]
+  1 package had test failures: turtle_interfaces
+build/turtle_interfaces/Testing/20261006-1858/Test.xml: 2 tests, 0 errors, 1 failure, 0 skipped
+- xmllint
+  <<< failure message
+    -- run_test.py: invoking following command in '/home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces':
+     - /opt/ros/lyrical/bin/ament_xmllint --xunit-file /home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml
+    File 'package.xml' is invalid:
+    /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces/package.xml:19: Schemas validity error : Element 'test_depend': This element is not expected. Expected is one of ( member_of_group, export ).
+    /home/kbarbu/ws/hw1/src/F26_hw1-kbarbu/turtle_interfaces/package.xml fails to validate
+    
+    1 files are invalid
+    -- run_test.py: return code 1
+    -- run_test.py: verify result file '/home/kbarbu/ws/hw1/build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml'
+  >>>
+build/turtle_interfaces/test_results/turtle_interfaces/xmllint.xunit.xml: 1 test, 0 errors, 1 failure, 0 skipped
+- turtle_interfaces.xmllint package.xml
+  <<< failure message
+    Diff with 286 lines
+  >>>
+
+Summary: 6 tests, 0 errors, 2 failures, 0 skipped
