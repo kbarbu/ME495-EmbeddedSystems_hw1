@@ -5,7 +5,7 @@ package_name = 'turtlecon'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
@@ -18,8 +18,8 @@ setup(
     zip_safe=True,
     maintainer='Karissa Barbu',
     maintainer_email='karissabarbu2027@u.northwestern.edu',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='A Package letting a turtlesim turtle to follow a set of given waypoints',
+    license='GPLv3',
     extras_require={
         'test': [
             'pytest',

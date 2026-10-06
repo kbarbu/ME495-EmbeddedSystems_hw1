@@ -1,3 +1,17 @@
+"""
+Adds Gaussian noise to corrupt incoming velocity, forwarding pure_cmd_vel to cmd_vel.
+
+PUBLISHERS:
++ cmd_vel (geometry_msgs/msg/Twist) - used by the turtle to execute velocity commands
+
+SUBSCRIBERS:
++ pure_cmd_vel (geometry_msgs/msg/Twist) - uncorrupted velocity by the waypoint node before noise
+
+Parameters:
++ noise_coefficient (float) - Scales the standard deviation of the Gaussian noise
+
+"""
+
 import random
 import sys
 
@@ -6,17 +20,10 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
-"""
-(Based on Hw1 description)
-Subscribes to a topic called pure_cmd_vel of type geometry_msgs/msg/Twist
-For every pure_cmd_vel message receives publishes a corrupted version:
-    Gaussian Noise is added independently to the linear and rotational velocities
-    The noise is zero mean, with standard deviation proportional to noise_coefficient * |velocity|
-    The noise_coefficient is a parameter that defaults to 0.05
-"""
-
 
 class corrupt(Node):
+    """Publishes movement geometry_msgs/msg/Twist which is corrupted by Gaussian Noise."""
+
     def __init__(self):
         super().__init__('corrupt')
         self.declare_parameter('noise_coefficient', 0.05)
@@ -26,6 +33,15 @@ class corrupt(Node):
         self.publisher = self.create_publisher(Twist, 'cmd_vel', 10)
 
     def callback(self, msg):
+        """
+        Respond to the pure_cmd_vel subcription.
+
+        Corrupts a Twist and publishes to cmd_vel
+
+        Args:
+          msg (Twist): a Twist that is modified with noise and then published
+
+        """
         corrupted = Twist()
         corrupted.linear.x = self.noisy(msg.linear.x)
         corrupted.linear.y = self.noisy(msg.linear.y)  # turtle bot cannot do this
@@ -38,12 +54,23 @@ class corrupt(Node):
         self.publisher.publish(corrupted)
 
     def noisy(self, value):
+        """
+        Create a random value for noise based on a Gaussian distribution.
+
+        Args:
+          value (float): uses the position from a Twist and modifies the value.
+
+        Returns:
+           A noisy value.
+
+        """
         sigma = self.noise_coefficient * abs(value)
         result = value + random.gauss(0.0, sigma)
         return result
 
 
 def main(args=None):
+    """Start the node."""
     try:
         with rclpy.init(args=args):
             node = corrupt()

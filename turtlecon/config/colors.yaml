@@ -1,3 +1,4 @@
+# Sets the backgroung color of the turtlesim
 turtlesim:
   ros__parameters:
     background_r: 13

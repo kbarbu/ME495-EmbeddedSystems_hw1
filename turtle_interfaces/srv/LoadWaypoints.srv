@@ -1,3 +1,5 @@
+# Request: is an array of waypoints of the geometry_msg/msg/Point - which have an x, y, and z component
+# Response: is the total straight-line distance the turtle travels of a complete loop
 geometry_msgs/Point[] waypoints
 ---
 float64 distance
