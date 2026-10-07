@@ -2,7 +2,7 @@ ME450 Embedded Systems Homework 1
 Author: Karissa Barbu
 
 ## Overview
-A waypoint following project for ROS 2
+A waypoint following project for ROS 2: A ROS 2 Package letting a turtlesim turtle follow a set of given waypoints
 
 ## Instructions
 1. Use ```ros2 launch turtlecon waypoints.launch.xml``` to run the code
@@ -10,9 +10,9 @@ A waypoint following project for ROS 2
 3. The ```ros2 service call /toggle std_srvs/srv/Empty {}``` starts and stops the turtle.
 
 ## Videos
-4. The turtle in action. The error was ${error_metric} meters after one cycle and the cycle was completed in ${time} seconds
+4. The turtle in action. The error was **0.0974** meters after one cycle and the cycle was completed in **45.81** seconds
 
-   ${embed video here, must show up inline in the README.md when rendered on github. Video file itself should be uploaded as a github issue and linked here, not in the repository}`
+   https://github.com/user-attachments/assets/d912acd2-8be5-46f0-baff-84924e2b0bdc
 
 5. Here is a video when the bag is played.
 
