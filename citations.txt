@@ -2,8 +2,54 @@
 Robotics Back-End. (2020, June 15). RCLPY params tutorial – get and set ROS2 params with python. 
 The Robotics Back-End. https://roboticsbackend.com/rclpy-params-tutorial-get-set-ros2-params-with-python/
 The Robotics Back-End video: https://youtu.be/Gg25GfA456o?si=x9CTECdQo5KgQMB0
+Accessed September 26, 2026
 
 I used information from the website and video to help write my first node in waypoint.py
 I followed his general setup of the node and class. I also included 'rclpy.spin(node)' for the continous portion of the timer
 
 I also modified 'self.my_str = self.get_parameter('my_str').value' (found on his website) to get the frequency parameter value
+
+I used this site before I found it on the course website and, so I wanted to add it to be safe.
+
+[2]
+MSG - ROS Wiki. (2023). Ros.Org. https://wiki.ros.org/msg
+TurtleSim - ROS Wiki. (2023). Ros.Org https://wiki.ros.org/turtlesim
+Accessed October 1, 2026
+I used this site to get a general idea of the types allowed in .msg files and some other services from turtlesim
+I also used https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html and found a lyrical equivalent too https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Interfaces.html
+
+[3]
+Python math Module. (n.d.). Www.W3schools.Com. Retrieved October 1, 2026, from https://www.w3schools.com/python/module_math.asp
+Accessed October 1, 2026
+I used this site to get the math import trig functions
+
+[4]
+Claude Code: Sonnet 5.5 High, Anthropic.
+[Full] Transcript: transripts/10-6-2026_ColconTest
+Used on October 6, 2026
+I added the photos that I included in my intial prompt and the pasted text from my second prompt.
+I have the entire json transript added, un-editted
+There was only one change that I made in turtle_interfaces/package.xml from this AI exchange
+
+[5]
+www.mybib.com
+I used this to help make the IEEE citations, which was probably a bit overkill for this
+Used throughout this project on multiple occasions and not just one set date.
+
+[6]
+https://www.yahboom.net/public/upload/upload-html/1757675816/15.ROS2%20time%20related%20API.html
+Accessed October 2, 2026
+I used this site to get a general idea of how to use clocks and timing, I found it a little helpful.
+
+[7]
+Miguel & Theo : Senior MSR Cohort
+Miguel tech support and debugging errors with my distance and error metric being incorrect 10/05
+Miguel also showed me the previous cohort turtlecon running to show me what the end product should look like 09/30
+Theo just helped talk me through some general questions I had about turtlesim and other ROS topics 9/28
+
+All other references come from:
+https://nu-msr.github.io/ros_notes
+https://docs.ros.org/
+https://index.ros.org/
+https://docs.python.org/
+4 repos from on github from m-elwin : me495_demo, crazy_turtle, async_experiments, and me495_demo_interfaces
