@@ -16,4 +16,4 @@ A waypoint following project for ROS 2: A ROS 2 Package letting a turtlesim turt
 
 5. Here is a video when the bag is played.
 
-   https://github.com/user-attachments/assets/d4f025e0-8c19-4d30-a912-e7db5d932d03
+   https://github.com/user-attachments/assets/c79f2d77-2ff5-488a-a956-f05c1181e323
