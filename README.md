@@ -12,7 +12,7 @@ A waypoint following project for ROS 2: A ROS 2 Package letting a turtlesim turt
 ## Videos
 4. The turtle in action. The error was **0.0974** meters after one cycle and the cycle was completed in **45.81** seconds
 
-   https://github.com/user-attachments/assets/d912acd2-8be5-46f0-baff-84924e2b0bdc
+   https://github.com/user-attachments/assets/ee4489f5-8cc2-448f-804b-7353958e5421
 
 5. Here is a video when the bag is played.
 
